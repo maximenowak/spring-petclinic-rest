@@ -1,0 +1,44 @@
+{
+	"name": "Spring PetClinic Java 17",
+	"image": "mcr.microsoft.com/devcontainers/java:17",
+	
+	"features": {
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "17",
+			"installMaven": "true",
+			"mavenVersion": "3.9"
+		},
+		"ghcr.io/devcontainers/features/git:1": {
+			"version": "latest"
+		}
+	},
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"GitHub.copilot",
+				"GitHub.copilot-chat",
+				"SonarSource.sonarlint-vscode",
+				"vscjava.vscode-java-pack",
+				"vscjava.vscode-spring-boot-dashboard",
+				"vmware.vscode-spring-boot"
+			],
+			"settings": {
+				"java.configuration.runtimes": [
+					{
+						"name": "JavaSE-17",
+						"path": "/usr/local/sdkman/candidates/java/current"
+					}
+				],
+				"java.import.maven.enabled": true,
+				"maven.executable.path": "/usr/local/sdkman/candidates/maven/current/bin/mvn"
+			}
+		}
+	},
+
+	"forwardPorts": [8080, 9000],
+
+	"postCreateCommand": "mvn clean install -DskipTests",
+
+	"remoteUser": "vscode"
+}
